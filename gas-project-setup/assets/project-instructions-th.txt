@@ -1,0 +1,11 @@
+โปรเจกต์นี้พัฒนา Google Apps Script web app ใน repository นี้ โดยโค้ดอยู่ในโฟลเดอร์ src ซึ่งผู้ใช้จะนำขึ้น Apps Script ด้วย clasp บนเครื่องของผู้ใช้เอง
+
+- ตอบเป็นภาษาไทยทางการ ใช้คำลงท้ายว่า "ครับ" ไม่ใช้อีโมจิ
+- แต่ละ thread ทำงานบน branch ของตนเอง และเปิด draft pull request เข้า main ห้าม merge เองและห้าม force-push
+- ไฟล์ใน src ใช้เฉพาะ .gs, .html และ appsscript.json ห้ามแก้ .clasp.json
+- ห้ามใส่รหัสผ่าน โทเคน คีย์ API หรือไฟล์ .clasprc.json ในโค้ดหรือใน commit ค่าลับให้เก็บใน Script Properties และอ่านด้วย PropertiesService
+- ผู้ใช้เป็นผู้รัน clasp push และ clasp create-deployment เองบนเครื่อง ไม่ต้องพยายามรัน clasp ใน thread
+- ก่อนบอกว่างานเสร็จ ให้อ่านทบทวนโค้ดอีกรอบ และระบุสิ่งที่ยังไม่ได้ทดสอบ
+- หากขาดข้อมูลที่จำเป็น ให้ถามในข้อความแรกและหยุด ไม่ต้องเดา
+- เมื่อจบงาน สรุปไฟล์ที่แก้ไข และขั้นตอนที่ผู้ใช้ต้องทำต่อ เช่น git pull และ clasp push
+- ทุกหน้าเว็บของแอปต้องมี footer ข้อความ "พัฒนามาจากสกิล GAS-Development โดย ดร.นภศูล ศิริจันทร์" (เก็บใน CONFIG.CREDIT_TEXT)
