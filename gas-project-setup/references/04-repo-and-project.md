@@ -37,6 +37,14 @@ mkdir src
 clasp create-script --type standalone --title "Hello Web App" --rootDir ./src
 ```
 
+ทางเลือก: ถ้าแอปต้องใช้ Google Sheet เป็นฐานข้อมูล (เช่น บทที่ 3 ของคู่มือ) ให้ผู้ใช้สร้าง Google Sheet แล้วเปิด Extensions > Apps Script เปลี่ยนชื่อโปรเจกต์ และคัดลอก Script ID จาก Project Settings จากนั้นใช้คำสั่งนี้แทน create-script (สคริปต์ที่ได้ผูกกับชีตนั้น)
+
+```powershell
+clasp clone SCRIPT_ID --rootDir ./src
+```
+
+ถ้า Claude สร้าง .clasp.json ใน repository ให้แล้ว (มี scriptId และ rootDir) ไม่ต้อง clone ให้ git pull แล้ว clasp push ได้เลย
+
 ผลที่ควรเห็น: clasp แจ้งว่าสร้างสคริปต์สำเร็จพร้อมลิงก์ไป script.google.com และมีไฟล์ .clasp.json ในโฟลเดอร์โครงงาน ให้ตรวจโฟลเดอร์ src ด้วย `dir src` ซึ่งโดยปกติจะมี appsscript.json
 
 สร้าง .gitignore กันไฟล์ที่ไม่ควรอัปโหลด (ใช้ -Encoding ascii เพื่อเลี่ยงอักขระซ่อนที่ PowerShell รุ่นเก่าเติมให้)
