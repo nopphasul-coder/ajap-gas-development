@@ -4,7 +4,7 @@
 
 ## บัญชี
 
-- [ ] บัญชี Claude แผน Pro, Max, Ultra, Team หรือ Enterprise ที่ใช้ Claude Code ได้ และเห็นรายการ Projects ที่ claude.ai/code
+- [ ] บัญชี Claude แผน Pro, Max, Ultra, Team หรือ Enterprise ที่ใช้ Claude Code ได้ (เห็นรายการ Projects ที่ claude.ai/code เฉพาะเมื่อจะใช้แบบ Cloud)
 - [ ] บัญชี GitHub ที่ github.com
 - [ ] บัญชี Google ที่ใช้เขียน Apps Script (บัญชีองค์กรอาจต้องให้ผู้ดูแลอนุญาต clasp)
 - [ ] เปิด Google Apps Script API ที่ script.google.com/home/usersettings
@@ -23,9 +23,9 @@
 - [ ] ตั้งชื่อและอีเมลของ Git แล้ว
 - [ ] ล็อกอิน GitHub CLI สำเร็จ
 - [ ] ล็อกอิน clasp สำเร็จ
-- [ ] สร้าง repository บน GitHub และติดตั้ง Claude GitHub App แล้ว
-- [ ] ผูกโปรเจกต์ Apps Script กับโฟลเดอร์ src และ push ขึ้น GitHub แล้ว
-- [ ] สร้าง Project และใส่ project instructions แล้ว
+- [ ] สร้าง repository บน GitHub แล้ว
+- [ ] ผูกโปรเจกต์ Apps Script กับโฟลเดอร์ src สร้าง CLAUDE.md และ push เข้ากิ่ง main แล้ว
+- [ ] (ทางเลือก ใช้เมื่อจะทำแบบ Cloud) ติดตั้ง Claude GitHub App สร้าง Project และใส่ project instructions แล้ว
 
 ## ผลสุดท้าย
 

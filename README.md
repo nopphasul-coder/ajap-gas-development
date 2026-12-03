@@ -4,7 +4,7 @@
 
 | สกิล | หน้าที่ |
 | --- | --- |
-| gas-project-setup | พาผู้เริ่มต้นเตรียมเครื่อง บัญชี clasp GitHub และ Project ใน Claude Code แบบจับมือทำ |
+| gas-project-setup | พาผู้เริ่มต้นเตรียมเครื่อง บัญชี clasp GitHub และทำงานผ่าน Claude Code (Local เป็นหลัก, Project แบบ Cloud เป็นทางเลือก) แบบจับมือทำ |
 | gas-data-portal | สถาปัตยกรรมระบบกรอกข้อมูล แดชบอร์ด และหน้าผู้ดูแลบน Apps Script + Sheets |
 | gas-login-auth | ระบบล็อกอิน 3 แบบ (Username+Password เข้ารหัสพร้อมเปลี่ยนรหัส, อีเมล OTP, บัญชี Google) พร้อมแอดมินหลักกันระบบล่ม |
 
@@ -18,7 +18,7 @@
 
 ## การสำรองข้อมูลและการส่งมอบ
 
-สกิลสร้างระบบสำรองโค้ดไว้บน GitHub (Private repository) และแก้ไฟล์ในโฟลเดอร์ `src` ให้ผู้ใช้ `git pull` และ `clasp push` เอง ข้อมูลในชีตไม่ได้ถูกสำรองโดย GitHub ผู้ใช้ควรทำสำเนาชีตเป็นระยะ
+สกิลสร้างระบบสำรองโค้ดไว้บน GitHub (Private repository) และแก้ไฟล์ในโฟลเดอร์ `src` ใน session แบบ Local ของ Claude Code แล้ว push เข้า main และส่งขึ้น Apps Script ด้วย `clasp push` ให้ (ถ้าใช้ session แบบ Cloud งานจะมาเป็น pull request ที่ผู้ใช้ต้อง merge แล้ว `git pull` และ `clasp push` บนเครื่องเอง) ข้อมูลในชีตไม่ได้ถูกสำรองโดย GitHub ผู้ใช้ควรทำสำเนาชีตเป็นระยะ
 
 ## เครดิต
 

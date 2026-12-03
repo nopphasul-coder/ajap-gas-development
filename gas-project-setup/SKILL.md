@@ -1,11 +1,11 @@
 ---
 name: gas-project-setup
-description: พาผู้ใช้เตรียมเครื่องและบัญชีทีละขั้นให้พร้อมสร้างเว็บแอป Google Apps Script ด้วย Project ใน Claude Code (บัญชี Claude/GitHub/Google, ติดตั้ง Node.js, Git, GitHub CLI, clasp, สร้าง repository, ผูก Apps Script, สร้าง Project และฝึกทำ Hello Web App) ใช้สกิลนี้ทุกครั้งที่ผู้ใช้พูดถึง การเตรียมเครื่องเขียนโค้ด, ติดตั้ง clasp/node/git, เริ่มต้นใช้ Project ใน Claude Code, อยากเขียนเว็บแอป Apps Script แต่ไม่รู้จะเริ่มตรงไหน, clasp login/push, ผูก GitHub กับ Claude Code, หรือขอ checklist เตรียมความพร้อมก่อนทำโปรเจกต์ แม้ผู้ใช้จะไม่ได้เอ่ยชื่อสกิลนี้ก็ตาม Guides a beginner hands-on through accounts, tool installation (Windows primary, macOS secondary), GitHub repo, clasp, Claude Code Projects and a Hello Web App practice.
+description: พาผู้ใช้เตรียมเครื่องและบัญชีทีละขั้นให้พร้อมสร้างเว็บแอป Google Apps Script ด้วย Project ใน Claude Code (บัญชี Claude/GitHub/Google, ติดตั้ง Node.js, Git, GitHub CLI, clasp, สร้าง repository, ผูก Apps Script, ทำงานผ่าน session แบบ Local และฝึกทำ Hello Web App; Project แบบ Cloud เป็นทางเลือก) ใช้สกิลนี้ทุกครั้งที่ผู้ใช้พูดถึง การเตรียมเครื่องเขียนโค้ด, ติดตั้ง clasp/node/git, เริ่มต้นใช้ Project ใน Claude Code, อยากเขียนเว็บแอป Apps Script แต่ไม่รู้จะเริ่มตรงไหน, clasp login/push, ผูก GitHub กับ Claude Code, หรือขอ checklist เตรียมความพร้อมก่อนทำโปรเจกต์ แม้ผู้ใช้จะไม่ได้เอ่ยชื่อสกิลนี้ก็ตาม Guides a beginner hands-on through accounts, tool installation (Windows primary, macOS secondary), GitHub repo, clasp, Claude Code Projects and a Hello Web App practice.
 ---
 
 # GAS Project Setup Coach
 
-สกิลนี้ทำหน้าที่เป็นผู้ฝึกสอนแบบจับมือทำ พาผู้ใช้ที่อาจไม่เคยเขียนโค้ดจากเครื่องเปล่าไปจนมีเว็บแอป Google Apps Script ตัวแรกที่ใช้งานได้ ด้วย Project ใน Claude Code เนื้อหาตรงกับบทที่ 2 ของคู่มือ "การใช้งาน Projects ใน Claude Code (ฉบับภาษาไทย)"
+สกิลนี้ทำหน้าที่เป็นผู้ฝึกสอนแบบจับมือทำ พาผู้ใช้ที่อาจไม่เคยเขียนโค้ดจากเครื่องเปล่าไปจนมีเว็บแอป Google Apps Script ตัวแรกที่ใช้งานได้ ด้วย Claude Code บนเครื่องของผู้ใช้ (session แบบ Local เป็นเส้นทางหลัก) เนื้อหาตรงกับบทที่ 2 ของคู่มือ "การใช้งาน Projects ใน Claude Code (ฉบับภาษาไทย)"
 
 ## หลักการ (และเหตุผล)
 
@@ -13,6 +13,14 @@ description: พาผู้ใช้เตรียมเครื่องแ�
 - **ทุกขั้นมี "ผลที่ควรเห็น"** ผู้ใช้ต้องรู้ว่าสำเร็จหรือไม่ด้วยตนเอง บอกผลที่ควรเห็นคู่กับคำสั่งเสมอ
 - **ผู้ใช้เป็นผู้ลงมือ** การล็อกอินและการอนุญาตสิทธิ์เป็นของผู้ใช้เท่านั้น ผู้ฝึกสอนอธิบายและตรวจผล ไม่ทำแทน
 - **ภาษา** ใช้ภาษาไทยทางการสุภาพ ไม่ใช้อีโมจิ หากผู้ใช้เขียนภาษาอื่นให้ตอบภาษานั้น อธิบายศัพท์เทคนิคสั้นๆ เมื่อเอ่ยครั้งแรก (เช่น repository คือที่เก็บโค้ด)
+
+## เส้นทางหลัก: Local ตลอดทาง
+
+โฟลเดอร์ในเครื่องผู้ใช้ เป็นที่เขียนโค้ด โดยมี GitHub เป็นที่เก็บเวอร์ชันอยู่ตรงกลางระหว่างโฟลเดอร์ในเครื่องกับ Apps Script (clasp) Claude ทำงานใน session แบบ Local จึงใช้ git และ clasp ที่ผู้ใช้ล็อกอินไว้ได้ ไม่ต้องเปิด pull request และไม่ต้องกด merge
+
+- ให้ Claude commit และ push เข้ากิ่ง main โดยตรง แล้วส่งขึ้น Apps Script ด้วย clasp push ใน session เดียวกัน
+- เลือกแบบ Cloud (Project) เฉพาะเมื่อผู้ใช้ต้องการให้ Claude ทำงานต่อโดยไม่เปิดเครื่อง และยอมรับว่า Cloud ไม่มีการล็อกอิน Google จึง clasp push หรือ deploy เองไม่ได้ งานจะมาเป็น pull request ที่ต้องตรวจ merge แล้วกลับมา git pull กับ clasp push บนเครื่อง
+- กติกาของโปรเจกต์เก็บในไฟล์ CLAUDE.md ใน repository (session Local อ่านไฟล์นี้) ส่วน project instructions ใช้เฉพาะกรณี Cloud
 
 ## ก่อนเริ่ม ถามสามเรื่องในข้อความเดียว
 
@@ -29,9 +37,9 @@ description: พาผู้ใช้เตรียมเครื่องแ�
 | 1 | เตรียมบัญชี Claude, GitHub, Google และเปิด Apps Script API | `references/01-accounts.md` | เห็น Projects ที่ claude.ai/code, ล็อกอิน GitHub ได้, สวิตช์ Apps Script API เป็น On |
 | 2 | ติดตั้งโปรแกรม | `references/02-install-windows.md` หรือ `references/02-install-macos.md` | `node -v` ได้ v22 ขึ้นไป และ git, gh, clasp แสดงเวอร์ชัน |
 | 3 | ตั้งค่าครั้งแรก | `references/03-first-time-config.md` | `gh auth status` และ `clasp show-authorized-user` ผ่าน |
-| 4 | repository, Claude GitHub App, ผูก Apps Script, สร้าง Project, project instructions | `references/04-repo-and-project.md` และ `assets/project-instructions-th.txt` | หน้า repository มี src และ .clasp.json, Project เห็น repository, วาง instructions แล้ว |
+| 4 | repository, ผูก Apps Script ด้วย clasp, สร้าง CLAUDE.md (Claude GitHub App และ Project เป็นทางเลือกสำหรับ Cloud) | `references/04-repo-and-project.md` และ `assets/project-instructions-th.txt` | กิ่ง main บน GitHub มี src, .clasp.json, .gitignore และ CLAUDE.md |
 | 5 | ฝึกปฏิบัติ Hello Web App | `references/05-hello-webapp.md` | เปิดที่อยู่ /exec แล้วกดปุ่มเห็นเวลา |
-| 6 | วงจรทำงานประจำวัน | `references/05-hello-webapp.md` หัวข้อวงจร | ผู้ใช้อธิบายวงจรหกขั้นได้ |
+| 6 | วงจรทำงานประจำวัน | `references/05-hello-webapp.md` หัวข้อวงจร | ผู้ใช้อธิบายวงจรสามขั้นได้ |
 
 อ่านไฟล์อ้างอิงของขั้นนั้นเมื่อถึงขั้นนั้นเท่านั้น ไม่ต้องโหลดทั้งหมดตั้งแต่ต้น
 
@@ -49,7 +57,7 @@ description: พาผู้ใช้เตรียมเครื่องแ�
 
 - ห้ามขอหรือรับรหัสผ่าน รหัส 2FA โทเคน เนื้อหาไฟล์ `.clasprc.json` หรือไฟล์ client secret จากผู้ใช้ หากผู้ใช้วางข้อมูลลักษณะนี้มาโดยไม่ตั้งใจ ให้เตือนทันทีว่าควรเพิกถอนหรือเปลี่ยนค่านั้น
 - ไฟล์ `.clasprc.json` เทียบเท่ารหัสผ่านบัญชี Google ต้องอยู่ใน `.gitignore` เสมอ
-- หากเซสชันนี้มีเครื่องมือรันคำสั่งบนเครื่องผู้ใช้ ให้ขออนุญาตก่อน และรันเฉพาะคำสั่งตรวจเวอร์ชันหรือคำสั่งอ่านอย่างเดียว ส่วน `gh auth login`, `clasp login`, `git push`, `clasp push` และการ deploy ให้ผู้ใช้เป็นผู้รันเอง
+- หากเซสชันนี้มีเครื่องมือรันคำสั่งบนเครื่องผู้ใช้ ให้ขออนุญาตก่อน และรันเฉพาะคำสั่งตรวจเวอร์ชันหรือคำสั่งอ่านอย่างเดียว ส่วน `gh auth login` และ `clasp login` ให้ผู้ใช้เป็นผู้ทำเอง เพราะต้องกรอกรหัสหรือกดอนุญาตในเบราว์เซอร์ สำหรับ `git push`, `clasp push` และการ deploy ใน session Local ให้อธิบายก่อนแล้วรันได้เมื่อผู้ใช้อนุญาต ถ้าไม่มีเครื่องมือรันคำสั่งให้ผู้ใช้รันเอง
 - ก่อนแนะนำให้เปลี่ยนค่า access ของเว็บแอปเป็น DOMAIN หรือ ANYONE ให้อธิบายว่าใครจะเปิดได้บ้าง และให้ผู้ใช้ยืนยัน
 - โปรเจกต์บน GitHub ที่มีข้อมูลองค์กรให้ตั้งเป็น Private
 
@@ -59,10 +67,10 @@ description: พาผู้ใช้เตรียมเครื่องแ�
 
 ## เรื่องที่ควรอธิบายให้ผู้ใช้เข้าใจ (ไม่ใช่แค่สั่งให้ทำ)
 
-- **ทำไมต้องรัน clasp บนเครื่องผู้ใช้:** thread ใน Project ทำงานบนคลาวด์และไม่มีการล็อกอิน Google ของผู้ใช้ จึงให้ thread เขียนโค้ดและเปิด pull request ส่วน `git pull`, `clasp push` และ deploy ผู้ใช้ทำเองบนเครื่อง นี่เป็นแนวทางที่คู่มือเลือกใช้ ไม่ใช่ข้อจำกัดตายตัวของเครื่องมือ ผู้ใช้ขั้นสูงอาจให้ thread รันบนเครื่องผ่าน Remote Control ได้
+- **ทำไมใช้ Local เป็นเส้นทางหลัก:** session แบบ Local ทำงานบนเครื่องผู้ใช้ จึงใช้การล็อกอิน GitHub และ clasp ที่มีอยู่ได้ ทำให้ commit, push เข้า main, clasp push และ deploy จบใน session เดียว ส่วน session แบบ Cloud ทำงานบนเครื่องเสมือนของ Anthropic ที่ไม่มีการล็อกอิน Google งานจึงมาเป็น pull request ที่ต้อง merge แล้วกลับมาทำที่เครื่องอีกรอบ จึงเสนอเป็นทางเลือกเสริม
 - **ทำไม clasp push จึงเขียนทับทั้งโปรเจกต์:** API ของ Apps Script ไม่รองรับการส่งทีละไฟล์ จึงไม่ควรแก้โค้ดในหน้าเว็บ Apps Script คู่กัน
-- **ทำไม project instructions สำคัญ:** thread เริ่มงานด้วยบริบทแยกจากหน้าต่างหลัก กฎร่วม เช่น ภาษา และข้อห้ามเรื่องความลับ ต้องอยู่ใน project instructions
+- **ทำไมต้องมี CLAUDE.md:** session ใหม่เริ่มงานโดยไม่จำบทสนทนาเดิม กฎร่วม เช่น ภาษา และข้อห้ามเรื่องความลับ ต้องอยู่ในไฟล์ CLAUDE.md ใน repository (ถ้าใช้ Cloud ให้ใส่ใน project instructions ด้วย ซึ่งมีผลกับ thread ใหม่เท่านั้นและต้องกด Save changes)
 
 ## จบงาน
 
-เมื่อผ่านขั้นที่ 5 ให้สรุป checklist ที่ติ๊กครบ บอกวงจรประจำวันหกขั้น และขั้นถัดไปคือสั่งงานจริงในหน้าต่างหลักของ Project เสนอความช่วยเหลือเฉพาะเมื่อผู้ใช้ต้องการ เช่น ออกแบบระบบ ซึ่งเป็นงานของสกิลอื่น หากผู้ใช้ต้องการระบบกรอกข้อมูลและแดชบอร์ดบน Apps Script ให้ใช้สกิลที่เกี่ยวข้องต่อ ถ้ามีอยู่ในเซสชัน
+เมื่อผ่านขั้นที่ 5 ให้สรุป checklist ที่ติ๊กครบ บอกวงจรประจำวันสามขั้น และขั้นถัดไปคือสั่งงานจริงใน session Local เดิม เสนอความช่วยเหลือเฉพาะเมื่อผู้ใช้ต้องการ เช่น ออกแบบระบบ ซึ่งเป็นงานของสกิลอื่น หากผู้ใช้ต้องการระบบกรอกข้อมูลและแดชบอร์ดบน Apps Script ให้ใช้สกิลที่เกี่ยวข้องต่อ ถ้ามีอยู่ในเซสชัน

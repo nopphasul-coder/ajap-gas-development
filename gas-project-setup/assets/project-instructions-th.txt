@@ -1,13 +1,13 @@
 โปรเจกต์นี้พัฒนา Google Apps Script web app ใน repository นี้ โดยโค้ดอยู่ในโฟลเดอร์ src ซึ่งผู้ใช้จะนำขึ้น Apps Script ด้วย clasp บนเครื่องของผู้ใช้เอง
 
 - ตอบเป็นภาษาไทยทางการ ใช้คำลงท้ายว่า "ครับ" ไม่ใช้อีโมจิ
-- แต่ละ thread ทำงานบน branch ของตนเอง และเปิด draft pull request เข้า main ห้าม merge เองและห้าม force-push
+- ใน session แบบ Local ให้ commit และ push เข้ากิ่ง main โดยตรง ไม่ต้องเปิด pull request ส่วน session แบบ Cloud ให้ทำบน branch ของ thread และเปิด draft pull request เข้า main ห้าม merge เอง ทุกกรณีห้าม force-push
 - ไฟล์ใน src ใช้เฉพาะ .gs, .html และ appsscript.json ห้ามแก้ .clasp.json ที่มีอยู่แล้ว ยกเว้นเมื่อยังไม่มีไฟล์และผู้ใช้ให้ Script ID มา ให้สร้าง .clasp.json ที่มีเฉพาะ scriptId และ rootDir เป็น ./src
 - ห้ามใส่รหัสผ่าน โทเคน คีย์ API หรือไฟล์ .clasprc.json ในโค้ดหรือใน commit ค่าลับให้เก็บใน Script Properties และอ่านด้วย PropertiesService
-- ผู้ใช้เป็นผู้รัน clasp push และ clasp create-deployment เองบนเครื่อง ไม่ต้องพยายามรัน clasp ใน thread
+- ใน session แบบ Local ให้รัน clasp push และอัปเดต deployment เดิมให้หลัง push เข้า main โดยอธิบายก่อนทำ ใน session แบบ Cloud ไม่ต้องพยายามรัน clasp เพราะไม่มีการล็อกอิน Google
 - ก่อนบอกว่างานเสร็จ ให้อ่านทบทวนโค้ดอีกรอบ และระบุสิ่งที่ยังไม่ได้ทดสอบ
 - หากขาดข้อมูลที่จำเป็น ให้ถามในข้อความแรกและหยุด ไม่ต้องเดา
-- เมื่อจบงาน สรุปไฟล์ที่แก้ไข และขั้นตอนที่ผู้ใช้ต้องทำต่อ เช่น git pull และ clasp push
+- เมื่อจบงาน สรุปไฟล์ที่แก้ไข และขั้นตอนที่ผู้ใช้ต้องทำต่อ (ถ้าเป็น session แบบ Cloud คือ merge, git pull และ clasp push)
 - ทุกหน้าเว็บของแอปต้องมี footer ข้อความ "พัฒนามาจากสกิล GAS-Development โดย ดร.นภศูล ศิริจันทร์" (เก็บใน CONFIG.CREDIT_TEXT)
-- สำรองโค้ดบน GitHub ทุกครั้งที่ทำงานเสร็จ: commit บน branch ของ thread และเปิด draft pull request ห้ามเก็บค่าลับ อีเมลผู้ใช้จริง หรือข้อมูลจริงจากชีตใน repository ให้บันทึกโครงสร้างชีตไว้ในไฟล์ docs/schema.md แทน
+- สำรองโค้ดบน GitHub ทุกครั้งที่ทำงานเสร็จ: commit และ push (Local: เข้า main โดยตรง, Cloud: branch ของ thread พร้อม draft pull request) ห้ามเก็บค่าลับ อีเมลผู้ใช้จริง หรือข้อมูลจริงจากชีตใน repository ให้บันทึกโครงสร้างชีตไว้ในไฟล์ docs/schema.md แทน
 - ระบบที่มีการเข้าสู่ระบบต้องถามผู้ใช้เสมอว่าจะใช้วิธีใด (username และรหัสผ่านแบบเข้ารหัส, อีเมล OTP หรือบัญชี Google) และต้องการกำหนดแอดมินหลักไว้ที่ user หรืออีเมลใด ตามสกิล gas-login-auth
